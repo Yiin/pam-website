@@ -1,0 +1,440 @@
+---
+import "../styles/global.css";
+
+// TODO: Pam — replace these with the real URLs once you have them
+const APPLICATION_FORM_URL = "https://form.jotform.com/REPLACE_ME";
+const BOOKING_URL = "https://calendly.com/REPLACE_ME";
+const INSTAGRAM_URL = "https://instagram.com/floatphysiotherapy";
+const EMAIL = "hello@floatphysiotherapy.com"; // optional — replace or remove
+
+const services = [
+  {
+    name: "DMI",
+    full: "Dynamic Movement Intervention",
+    color: "butter",
+    blurb:
+      "A therapeutic technique using specific, dynamic exercises to provoke a child's automatic postural responses — building strength, coordination, and confidence in standing, walking, and everyday movement.",
+    icon: "spark",
+  },
+  {
+    name: "Functional Physiotherapy",
+    full: "Functional Physiotherapy",
+    color: "coral",
+    blurb:
+      "Play-led sessions that target real-world skills — climbing stairs, riding a bike, keeping up at the playground — so progress carries over to the things your child actually wants to do.",
+    icon: "heart",
+  },
+  {
+    name: "Intensives",
+    full: "Intensive Therapy Blocks",
+    color: "mint",
+    blurb:
+      "Concentrated multi-week programmes designed to accelerate gains. Daily sessions build momentum quickly, with measurable goals set alongside you at the start of each block.",
+    icon: "check",
+  },
+];
+
+const programmes = [
+  {
+    title: "Intensive Therapy",
+    blurb: "Daily, focused sessions over 2–3 week blocks. Best for rapid progress toward a specific goal.",
+    bg: "butter",
+  },
+  {
+    title: "Weekly In-Clinic Therapy",
+    blurb: "Regular sessions at our clinic, with a personalised plan that evolves as your child grows.",
+    bg: "coral",
+  },
+  {
+    title: "Home Calls",
+    blurb: "Therapy delivered in the environment your child knows best — comfortable, familiar, and practical.",
+    bg: "mint",
+  },
+];
+
+// TODO: Pam — replace with real upcoming dates/locations
+const upcomingIntensives = [
+  { month: "MAY", day: "12", year: "2026", title: "Spring Intensive Block", location: "Dublin Clinic", spots: "2 spots left" },
+  { month: "JUN", day: "23", year: "2026", title: "Summer Intensive Block", location: "Galway (visiting)", spots: "Waitlist open" },
+  { month: "SEP", day: "08", year: "2026", title: "Autumn Intensive Block", location: "Dublin Clinic", spots: "Open for booking" },
+];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Float Physiotherapy — children's physiotherapy with care. DMI, Functional Physiotherapy, and Intensive therapy for kids." />
+    <title>Float Physiotherapy — Children's Physiotherapy with Care</title>
+    <link rel="icon" href="/img/logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&family=Caveat:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="overflow-x-hidden">
+    <!-- ─── NAV ──────────────────────────────────────────── -->
+    <nav class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-white/60 border-b border-white/70">
+      <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-4">
+        <a href="#home" class="flex items-center gap-2 group" aria-label="Float Physiotherapy — Home">
+          <img src="/img/logo.png" alt="Float Physiotherapy" class="h-10 md:h-11 w-auto" />
+        </a>
+        <div class="flex items-center gap-5 md:gap-8 text-[color:var(--color-brand-blue-deep)]">
+          <a href="#home" class="nav-link hidden sm:inline-block">Home</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram — @floatphysiotherapy"
+            class="ml-1 flex items-center justify-center w-9 h-9 rounded-full bg-white shadow-soft hover:scale-110 transition-transform"
+          >
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ─── HERO ─────────────────────────────────────────── -->
+    <section id="home" class="relative pt-28 md:pt-32 pb-12 md:pb-0 overflow-hidden">
+      <!-- Decorative clouds -->
+      <svg aria-hidden="true" class="absolute top-20 -left-10 w-56 opacity-80 cloud-drift" viewBox="0 0 200 100">
+        <path d="M40 60 Q20 60 20 45 Q20 30 38 30 Q42 15 60 15 Q80 15 82 30 Q110 28 115 45 Q120 60 100 62 Z" fill="white" />
+      </svg>
+      <svg aria-hidden="true" class="absolute top-40 right-0 w-44 opacity-70 cloud-drift" style="animation-delay:-6s" viewBox="0 0 200 100">
+        <path d="M40 60 Q20 60 20 45 Q20 30 38 30 Q42 15 60 15 Q80 15 82 30 Q110 28 115 45 Q120 60 100 62 Z" fill="white" />
+      </svg>
+      <svg aria-hidden="true" class="absolute top-[52%] left-6 w-40 opacity-60 cloud-drift" style="animation-delay:-12s" viewBox="0 0 200 100">
+        <path d="M40 60 Q20 60 20 45 Q20 30 38 30 Q42 15 60 15 Q80 15 82 30 Q110 28 115 45 Q120 60 100 62 Z" fill="white" />
+      </svg>
+
+      <!-- Balloons -->
+      <div class="balloon absolute top-28 left-4 md:left-10 z-10" aria-hidden="true">
+        <svg viewBox="0 0 80 110" class="w-16 md:w-20">
+          <ellipse cx="40" cy="42" rx="30" ry="36" fill="#F7B4C2" />
+          <path d="M40 78 L37 85 L43 85 Z" fill="#F7B4C2" />
+          <path d="M40 85 Q46 92 38 100 Q32 108 42 110" stroke="#bbb" stroke-width="1.2" fill="none" />
+          <ellipse cx="30" cy="32" rx="5" ry="8" fill="white" opacity="0.5" />
+        </svg>
+      </div>
+      <div class="balloon delay-2 absolute top-48 left-2 md:left-6 z-10" aria-hidden="true">
+        <svg viewBox="0 0 80 110" class="w-14 md:w-16">
+          <ellipse cx="40" cy="42" rx="30" ry="36" fill="#FADE82" />
+          <path d="M40 78 L37 85 L43 85 Z" fill="#FADE82" />
+          <path d="M40 85 Q46 92 38 100 Q32 108 42 110" stroke="#bbb" stroke-width="1.2" fill="none" />
+          <ellipse cx="30" cy="32" rx="5" ry="8" fill="white" opacity="0.5" />
+        </svg>
+      </div>
+      <div class="balloon delay-1 absolute top-24 right-6 md:right-14 z-10" aria-hidden="true">
+        <svg viewBox="0 0 80 110" class="w-20 md:w-24">
+          <ellipse cx="40" cy="42" rx="30" ry="36" fill="#A5DCB0" />
+          <path d="M40 78 L37 85 L43 85 Z" fill="#A5DCB0" />
+          <path d="M40 85 Q46 92 38 100 Q32 108 42 110" stroke="#bbb" stroke-width="1.2" fill="none" />
+          <ellipse cx="30" cy="32" rx="5" ry="8" fill="white" opacity="0.5" />
+        </svg>
+      </div>
+      <div class="balloon delay-3 absolute top-56 right-3 md:right-8 z-10" aria-hidden="true">
+        <svg viewBox="0 0 80 110" class="w-14 md:w-16">
+          <ellipse cx="40" cy="42" rx="30" ry="36" fill="#F8C85C" />
+          <path d="M40 78 L37 85 L43 85 Z" fill="#F8C85C" />
+          <path d="M40 85 Q46 92 38 100 Q32 108 42 110" stroke="#bbb" stroke-width="1.2" fill="none" />
+          <ellipse cx="30" cy="32" rx="5" ry="8" fill="white" opacity="0.5" />
+        </svg>
+      </div>
+
+      <!-- Hero content -->
+      <div class="relative max-w-4xl mx-auto px-5 text-center z-20">
+        <img
+          src="/img/logo.png"
+          alt="Float Physiotherapy"
+          class="rise-1 mx-auto w-56 md:w-72 lg:w-80 float-slow drop-shadow-[0_8px_20px_rgba(59,160,216,0.25)]"
+        />
+        <h1 class="rise-2 mt-6 text-5xl sm:text-6xl md:text-7xl font-semibold leading-[1.05] text-[color:var(--color-brand-blue)]">
+          Children's Physiotherapy
+          <br />
+          <span class="script-accent text-6xl sm:text-7xl md:text-8xl">with Care</span>
+        </h1>
+        <p class="rise-3 mt-5 text-lg md:text-xl text-[color:var(--color-brand-blue-deep)]/80 font-medium">
+          Supporting kids as they float through life.
+        </p>
+        <div class="rise-4 mt-7 flex flex-wrap justify-center gap-3">
+          <a href={APPLICATION_FORM_URL} target="_blank" rel="noopener" class="btn-primary">
+            Apply for Therapy
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#services" class="btn-secondary">Learn More</a>
+        </div>
+      </div>
+
+      <!-- Hero illustration band — masked at top/sides to blend into page gradient -->
+      <div class="rise-5 relative mt-10 md:mt-6 z-10">
+        <img
+          src="/img/hero-illustration.png"
+          alt="Three smiling children — one standing, one in a wheelchair, and one sitting with a teddy bear — on a grassy meadow under a soft cloudy sky"
+          class="w-full max-w-5xl mx-auto block"
+          style="mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 100%), linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%); mask-composite: intersect; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 100%), linear-gradient(to right, transparent 0%, black 3%, black 97%, transparent 100%); -webkit-mask-composite: source-in;"
+        />
+      </div>
+
+      <!-- Service pill-cards (echoing the mockup's 3 playful cards, now with real services) -->
+      <div class="relative z-20 max-w-5xl mx-auto px-5 -mt-6 md:-mt-14 grid grid-cols-3 gap-3 md:gap-5">
+        {services.map((s, i) => (
+          <a
+            href="#services"
+            class:list={[
+              "pill-card rounded-3xl md:rounded-[2rem] p-4 md:p-6 text-center shadow-card",
+              s.color === "butter" && "bg-[color:var(--color-card-butter)] text-[#7a4a10]",
+              s.color === "coral" && "bg-[color:var(--color-card-coral)] text-white",
+              s.color === "mint" && "bg-[color:var(--color-card-mint)] text-white",
+            ]}
+          >
+            <div class="mx-auto w-10 h-10 md:w-14 md:h-14 rounded-full bg-white/35 flex items-center justify-center mb-2">
+              {s.icon === "spark" && (
+                <svg viewBox="0 0 24 24" class="w-5 h-5 md:w-7 md:h-7" fill="currentColor"><path d="M12 2l2.2 6.8H21l-5.4 3.9L17.6 20 12 16l-5.6 4 2-7.3L3 8.8h6.8L12 2z"/></svg>
+              )}
+              {s.icon === "heart" && (
+                <svg viewBox="0 0 24 24" class="w-5 h-5 md:w-7 md:h-7" fill="currentColor"><path d="M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.65 12 21 12 21z"/><path d="M12 10v5M9.5 12.5h5" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
+              )}
+              {s.icon === "check" && (
+                <svg viewBox="0 0 24 24" class="w-5 h-5 md:w-7 md:h-7" fill="currentColor"><path d="M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.65 12 21 12 21z"/><path d="M8.5 12.5l2.3 2.3L15.5 10" stroke="white" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              )}
+            </div>
+            <div class="font-display font-semibold text-sm md:text-xl tracking-wide">{s.name}</div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- ─── ABOUT ─────────────────────────────────────────── -->
+    <section id="about" class="relative py-24 md:py-32">
+      <div class="max-w-5xl mx-auto px-5 grid md:grid-cols-5 gap-10 md:gap-16 items-center">
+        <div class="md:col-span-3">
+          <p class="font-script text-2xl text-[color:var(--color-brand-orange)] -mb-1">welcome</p>
+          <h2 class="text-4xl md:text-5xl font-semibold leading-tight">
+            Helping children grow<br />and thrive.
+          </h2>
+          <p class="mt-5 text-lg leading-relaxed text-[color:var(--color-brand-blue-deep)]/85">
+            At Float Physiotherapy, we're dedicated to helping children improve their mobility,
+            strength, and confidence through fun and effective physiotherapy practices suited to
+            their unique needs. Every child is different — and every plan we write is built around
+            yours.
+          </p>
+          <p class="mt-4 text-lg leading-relaxed text-[color:var(--color-brand-blue-deep)]/85">
+            We work with families across Ireland, running weekly clinic sessions, home visits,
+            and intensive blocks. Our approach blends evidence-based techniques like
+            <strong>DMI</strong> and <strong>functional physiotherapy</strong> with play, patience,
+            and the kind of warmth that makes therapy something kids actually look forward to.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href={APPLICATION_FORM_URL} target="_blank" rel="noopener" class="btn-primary">Apply Online</a>
+            <a href={BOOKING_URL} target="_blank" rel="noopener" class="btn-secondary">Book a Screening Call</a>
+          </div>
+        </div>
+        <div class="md:col-span-2 relative flex justify-center">
+          <div class="absolute inset-0 rounded-full bg-white/60 blur-3xl scale-75"></div>
+          <img src="/img/bunny.png" alt="Cheerful cartoon bunny with a green balloon" class="relative w-56 md:w-64 float-slow" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SERVICES ──────────────────────────────────────── -->
+    <section id="services" class="relative py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14">
+          <p class="font-script text-2xl text-[color:var(--color-brand-orange)]">what we offer</p>
+          <h2 class="text-4xl md:text-5xl font-semibold">Therapy, tailored to your child</h2>
+          <p class="mt-4 max-w-2xl mx-auto text-lg text-[color:var(--color-brand-blue-deep)]/80">
+            Three core approaches — used alone or in combination — to meet kids where they are
+            and help them move forward.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          {services.map((s) => (
+            <article
+              class:list={[
+                "pill-card relative rounded-[2rem] p-7 md:p-8 shadow-card overflow-hidden",
+                s.color === "butter" && "bg-[color:var(--color-card-butter)] text-[#6b3e0a]",
+                s.color === "coral" && "bg-[color:var(--color-card-coral)] text-white",
+                s.color === "mint" && "bg-[color:var(--color-card-mint)] text-white",
+              ]}
+            >
+              <div class="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-white/20"></div>
+              <div class="relative">
+                <div class="w-14 h-14 rounded-2xl bg-white/30 flex items-center justify-center mb-4">
+                  {s.icon === "spark" && <svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor"><path d="M12 2l2.2 6.8H21l-5.4 3.9L17.6 20 12 16l-5.6 4 2-7.3L3 8.8h6.8L12 2z"/></svg>}
+                  {s.icon === "heart" && <svg viewBox="0 0 24 24" class="w-7 h-7" fill="currentColor"><path d="M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.65 12 21 12 21z"/></svg>}
+                  {s.icon === "check" && <svg viewBox="0 0 24 24" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>}
+                </div>
+                <h3 class="text-2xl md:text-[1.7rem] font-display font-semibold leading-tight">
+                  {s.full}
+                </h3>
+                {s.full !== s.name && (
+                  <p class="mt-1 text-sm uppercase tracking-[0.18em] opacity-80">{s.name}</p>
+                )}
+                <p class="mt-4 leading-relaxed text-[15px] md:text-base opacity-95">{s.blurb}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PROGRAMMES ────────────────────────────────────── -->
+    <section id="programmes" class="relative py-20 md:py-28">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14">
+          <p class="font-script text-2xl text-[color:var(--color-brand-orange)]">how we work together</p>
+          <h2 class="text-4xl md:text-5xl font-semibold">Programmes</h2>
+          <p class="mt-4 max-w-2xl mx-auto text-lg text-[color:var(--color-brand-blue-deep)]/80">
+            Pick the shape that fits your family's life. Many children move between these as
+            their goals evolve.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          {programmes.map((p, i) => (
+            <article class="pill-card relative bg-white rounded-[2rem] p-7 shadow-card border border-white/80">
+              <div
+                class:list={[
+                  "absolute top-0 left-0 right-0 h-2 rounded-t-[2rem]",
+                  p.bg === "butter" && "bg-[color:var(--color-card-butter)]",
+                  p.bg === "coral" && "bg-[color:var(--color-card-coral)]",
+                  p.bg === "mint" && "bg-[color:var(--color-card-mint)]",
+                ]}
+              ></div>
+              <div class="text-4xl font-display font-semibold text-[color:var(--color-brand-blue)]/30 mb-2">
+                0{i + 1}
+              </div>
+              <h3 class="text-2xl font-display font-semibold text-[color:var(--color-brand-blue-deep)]">{p.title}</h3>
+              <p class="mt-3 leading-relaxed text-[color:var(--color-brand-blue-deep)]/80">{p.blurb}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── UPCOMING INTENSIVES ───────────────────────────── -->
+    <section id="intensives" class="relative py-20 md:py-28">
+      <div class="max-w-4xl mx-auto px-5">
+        <div class="text-center mb-12">
+          <p class="font-script text-2xl text-[color:var(--color-brand-orange)]">on the horizon</p>
+          <h2 class="text-4xl md:text-5xl font-semibold">Upcoming Intensives</h2>
+          <p class="mt-4 text-lg text-[color:var(--color-brand-blue-deep)]/80">
+            Book early — intensive blocks fill quickly.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          {upcomingIntensives.map((e) => (
+            <div class="bg-white rounded-3xl shadow-card p-5 md:p-6 flex items-center gap-5 md:gap-7 border border-white/80 pill-card">
+              <div class="flex-shrink-0 w-20 md:w-24 text-center bg-[color:var(--color-brand-blue)]/10 rounded-2xl py-3">
+                <div class="text-xs font-bold tracking-widest text-[color:var(--color-brand-orange)]">{e.month}</div>
+                <div class="text-3xl md:text-4xl font-display font-semibold text-[color:var(--color-brand-blue-deep)] leading-none mt-1">{e.day}</div>
+                <div class="text-xs text-[color:var(--color-brand-blue-deep)]/70 mt-1">{e.year}</div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="text-xl md:text-2xl font-display font-semibold text-[color:var(--color-brand-blue-deep)]">{e.title}</h3>
+                <p class="mt-1 flex items-center gap-2 text-[color:var(--color-brand-blue-deep)]/75">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  {e.location}
+                </p>
+              </div>
+              <div class="hidden sm:flex flex-col items-end gap-2">
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-[color:var(--color-card-mint)]/20 text-[color:var(--color-card-mint)]">{e.spots}</span>
+                <a href={APPLICATION_FORM_URL} target="_blank" rel="noopener" class="text-sm font-semibold text-[color:var(--color-brand-orange)] hover:underline">Apply →</a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT ───────────────────────────────────────── -->
+    <section id="contact" class="relative py-20 md:py-28">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="relative bg-white rounded-[2.5rem] shadow-card p-8 md:p-14 overflow-hidden border border-white/80">
+          <!-- Decorative clouds inside card -->
+          <svg aria-hidden="true" class="absolute -top-6 -right-6 w-40 opacity-60" viewBox="0 0 200 100">
+            <path d="M40 60 Q20 60 20 45 Q20 30 38 30 Q42 15 60 15 Q80 15 82 30 Q110 28 115 45 Q120 60 100 62 Z" fill="#BDE4F5" />
+          </svg>
+
+          <div class="relative grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+            <div>
+              <p class="font-script text-2xl text-[color:var(--color-brand-orange)]">get in touch</p>
+              <h2 class="text-4xl md:text-5xl font-semibold leading-tight">Ready to take<br />the first step?</h2>
+              <p class="mt-5 text-lg leading-relaxed text-[color:var(--color-brand-blue-deep)]/85">
+                Start with a free screening call — we'll chat about your child, answer questions,
+                and help you decide if Float is the right fit. Or apply online anytime through our
+                application form.
+              </p>
+              <div class="mt-7 flex flex-wrap gap-3">
+                <a href={BOOKING_URL} target="_blank" rel="noopener" class="btn-primary">
+                  Book a Screening Call
+                </a>
+                <a href={APPLICATION_FORM_URL} target="_blank" rel="noopener" class="btn-secondary">
+                  Apply for Therapy
+                </a>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="pill-card flex items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-[#f5a04e] via-[#ed87a7] to-[#b8a9e3] text-white shadow-card">
+                <div class="w-12 h-12 rounded-xl bg-white/25 flex items-center justify-center">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" />
+                  </svg>
+                </div>
+                <div class="flex-1">
+                  <div class="text-sm uppercase tracking-widest opacity-90">Instagram</div>
+                  <div class="font-display text-xl font-semibold">@floatphysiotherapy</div>
+                </div>
+                <svg class="w-5 h-5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+              </a>
+
+              <a href={`mailto:${EMAIL}`} class="pill-card flex items-center gap-4 p-5 rounded-2xl bg-[color:var(--color-sky-3)] shadow-card border border-white/80">
+                <div class="w-12 h-12 rounded-xl bg-[color:var(--color-brand-blue)]/15 flex items-center justify-center text-[color:var(--color-brand-blue-deep)]">
+                  <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm uppercase tracking-widest text-[color:var(--color-brand-blue-deep)]/60">Email</div>
+                  <div class="font-display text-lg font-semibold text-[color:var(--color-brand-blue-deep)] truncate">{EMAIL}</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FOOTER ────────────────────────────────────────── -->
+    <footer class="relative py-10 text-center">
+      <div class="max-w-4xl mx-auto px-5">
+        <img src="/img/logo.png" alt="Float Physiotherapy" class="mx-auto w-28 opacity-90" />
+        <p class="mt-4 text-sm text-[color:var(--color-brand-blue-deep)]/70">
+          © {new Date().getFullYear()} Float Physiotherapy. Supporting kids as they float through life.
+        </p>
+        <div class="mt-3 flex justify-center gap-5 text-sm text-[color:var(--color-brand-blue-deep)]/70">
+          <a href="#about" class="hover:text-[color:var(--color-brand-orange)]">About</a>
+          <a href="#services" class="hover:text-[color:var(--color-brand-orange)]">Services</a>
+          <a href="#programmes" class="hover:text-[color:var(--color-brand-orange)]">Programmes</a>
+          <a href="#contact" class="hover:text-[color:var(--color-brand-orange)]">Contact</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener" class="hover:text-[color:var(--color-brand-orange)]">Instagram</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-script: "Caveat", cursive;
+
+  --color-sky-1: #bde4f5;
+  --color-sky-2: #daf2fe;
+  --color-sky-3: #eaf9ff;
+  --color-grass: #cff1e0;
+
+  --color-brand-blue: #3ba0d8;
+  --color-brand-blue-deep: #2b86b8;
+  --color-brand-orange: #f5a04e;
+  --color-brand-orange-deep: #e88a32;
+
+  --color-card-butter: #f8d46a;
+  --color-card-coral: #ed87a7;
+  --color-card-mint: #6fc9b4;
+  --color-card-lavender: #b8a9e3;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: #2b5d7a;
+  background:
+    linear-gradient(
+      to bottom,
+      #bde4f5 0%,
+      #daf2fe 18%,
+      #eaf9ff 36%,
+      #eaf9ff 58%,
+      #e4f4fb 78%,
+      #cff1e0 100%
+    );
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+.balloon {
+  animation: float-gentle 6s ease-in-out infinite;
+  transform-origin: top center;
+}
+.balloon.delay-1 { animation-delay: -1.5s; }
+.balloon.delay-2 { animation-delay: -3s; }
+.balloon.delay-3 { animation-delay: -4.5s; }
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-20px) rotate(-1deg); }
+}
+.float-slow { animation: float-slow 9s ease-in-out infinite; }
+
+@keyframes drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(30px); }
+  100% { transform: translateX(0); }
+}
+.cloud-drift { animation: drift 18s ease-in-out infinite; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-1 { animation: rise 0.9s 0.05s ease-out both; }
+.rise-2 { animation: rise 0.9s 0.25s ease-out both; }
+.rise-3 { animation: rise 0.9s 0.45s ease-out both; }
+.rise-4 { animation: rise 0.9s 0.65s ease-out both; }
+.rise-5 { animation: rise 0.9s 0.85s ease-out both; }
+
+.pill-card {
+  transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s ease;
+}
+.pill-card:hover {
+  transform: translateY(-6px) rotate(-0.8deg);
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.25rem 0.15rem;
+  font-weight: 600;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 3px;
+  background: var(--color-brand-orange);
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.shadow-soft {
+  box-shadow: 0 10px 30px -10px rgba(59, 160, 216, 0.28),
+              0 4px 12px -4px rgba(59, 160, 216, 0.14);
+}
+
+.shadow-card {
+  box-shadow: 0 18px 40px -14px rgba(43, 93, 122, 0.22),
+              0 4px 12px -4px rgba(43, 93, 122, 0.10);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 2.25rem;
+  background: var(--color-brand-orange);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px -8px rgba(232, 138, 50, 0.55),
+              inset 0 -3px 0 rgba(0,0,0,0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.btn-primary:hover {
+  background: var(--color-brand-orange-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(232, 138, 50, 0.65),
+              inset 0 -3px 0 rgba(0,0,0,0.08);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  background: #fff;
+  color: var(--color-brand-blue-deep);
+  font-family: var(--font-display);
+  font-weight: 600;
+  border-radius: 999px;
+  border: 2px solid var(--color-brand-blue);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.btn-secondary:hover {
+  background: var(--color-brand-blue);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-brand-blue-deep);
+  letter-spacing: -0.01em;
+}
+
+.script-accent {
+  font-family: var(--font-script);
+  color: var(--color-brand-orange);
+  font-weight: 700;
+  font-style: italic;
+}
+
+section {
+  position: relative;
+}
